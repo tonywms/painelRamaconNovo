@@ -1,0 +1,44 @@
+#root {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Ajustes para maximizar o espaço do gráfico */
+.recharts-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.recharts-surface {
+  overflow: visible;
+}
+
+
+.recharts-layer.recharts-cartesian-axis-tick text {
+  font-size: 20px !important;
+  font-weight: bold !important;
+  fill: #333 !important;
+}
+
+@media (max-width: 768px) {
+  .recharts-layer.recharts-cartesian-axis-tick text {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .recharts-layer.recharts-cartesian-axis-tick text {
+    font-size: 12px;
+  }
+}
