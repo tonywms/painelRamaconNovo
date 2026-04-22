@@ -1,0 +1,1856 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+Ramacon (Conferência)/.gitignore
+Ramacon (Conferência)/conferencia-painel-ramacon-3003.zip
+Ramacon (Conferência)/Conferencia.zip
+Ramacon (Conferência)/eslint.config.js
+Ramacon (Conferência)/index.html
+Ramacon (Conferência)/package.json
+Ramacon (Conferência)/painelConferenciaRamacon-update3003.zip
+Ramacon (Conferência)/public/icon.png
+Ramacon (Conferência)/public/vite.svg
+Ramacon (Conferência)/README.md
+Ramacon (Conferência)/src/App.css
+Ramacon (Conferência)/src/App.tsx
+Ramacon (Conferência)/src/assets/expertosbranco.png
+Ramacon (Conferência)/src/assets/react.svg
+Ramacon (Conferência)/src/index.css
+Ramacon (Conferência)/src/main.tsx
+Ramacon (Conferência)/src/vite-env.d.ts
+Ramacon (Conferência)/tsconfig.app.json
+Ramacon (Conferência)/tsconfig.json
+Ramacon (Conferência)/tsconfig.node.json
+Ramacon (Conferência)/vite.config.ts
+Ramacon (Separação)/.gitignore
+Ramacon (Separação)/eslint.config.js
+Ramacon (Separação)/index.html
+Ramacon (Separação)/package.json
+Ramacon (Separação)/public/icon.png
+Ramacon (Separação)/public/vite.svg
+Ramacon (Separação)/README.md
+Ramacon (Separação)/src/App.css
+Ramacon (Separação)/src/App.tsx
+Ramacon (Separação)/src/assets/expertosbranco.png
+Ramacon (Separação)/src/assets/react.svg
+Ramacon (Separação)/src/index.css
+Ramacon (Separação)/src/main.tsx
+Ramacon (Separação)/src/vite-env.d.ts
+Ramacon (Separação)/tsconfig.app.json
+Ramacon (Separação)/tsconfig.json
+Ramacon (Separação)/tsconfig.node.json
+Ramacon (Separação)/vite.config.ts
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="Ramacon (Conferência)/.gitignore">
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+</file>
+
+<file path="Ramacon (Conferência)/eslint.config.js">
+import js from '@eslint/js'
+import globals from 'globals'
+import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
+import tseslint from 'typescript-eslint'
+
+export default tseslint.config(
+  { ignores: ['dist'] },
+  {
+    extends: [js.configs.recommended, ...tseslint.configs.recommended],
+    files: ['**/*.{ts,tsx}'],
+    languageOptions: {
+      ecmaVersion: 2020,
+      globals: globals.browser,
+    },
+    plugins: {
+      'react-hooks': reactHooks,
+      'react-refresh': reactRefresh,
+    },
+    rules: {
+      ...reactHooks.configs.recommended.rules,
+      'react-refresh/only-export-components': [
+        'warn',
+        { allowConstantExport: true },
+      ],
+    },
+  },
+)
+</file>
+
+<file path="Ramacon (Conferência)/index.html">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conferência</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+</file>
+
+<file path="Ramacon (Conferência)/package.json">
+{
+  "name": "ramaco",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@chakra-ui/charts": "^3.19.2",
+    "@chakra-ui/react": "^3.19.2",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "framer-motion": "^12.16.0",
+    "next-themes": "^0.4.6",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.2",
+    "recharts": "^2.15.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.25.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "eslint": "^9.25.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^16.0.0",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.30.1",
+    "vite": "^6.3.5"
+  }
+}
+</file>
+
+<file path="Ramacon (Conferência)/public/vite.svg">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="31.88" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 257"><defs><linearGradient id="IconifyId1813088fe1fbc01fb466" x1="-.828%" x2="57.636%" y1="7.652%" y2="78.411%"><stop offset="0%" stop-color="#41D1FF"></stop><stop offset="100%" stop-color="#BD34FE"></stop></linearGradient><linearGradient id="IconifyId1813088fe1fbc01fb467" x1="43.376%" x2="50.316%" y1="2.242%" y2="89.03%"><stop offset="0%" stop-color="#FFEA83"></stop><stop offset="8.333%" stop-color="#FFDD35"></stop><stop offset="100%" stop-color="#FFA800"></stop></linearGradient></defs><path fill="url(#IconifyId1813088fe1fbc01fb466)" d="M255.153 37.938L134.897 252.976c-2.483 4.44-8.862 4.466-11.382.048L.875 37.958c-2.746-4.814 1.371-10.646 6.827-9.67l120.385 21.517a6.537 6.537 0 0 0 2.322-.004l117.867-21.483c5.438-.991 9.574 4.796 6.877 9.62Z"></path><path fill="url(#IconifyId1813088fe1fbc01fb467)" d="M185.432.063L96.44 17.501a3.268 3.268 0 0 0-2.634 3.014l-5.474 92.456a3.268 3.268 0 0 0 3.997 3.378l24.777-5.718c2.318-.535 4.413 1.507 3.936 3.838l-7.361 36.047c-.495 2.426 1.782 4.5 4.151 3.78l15.304-4.649c2.372-.72 4.652 1.36 4.15 3.788l-11.698 56.621c-.732 3.542 3.979 5.473 5.943 2.437l1.313-2.028l72.516-144.72c1.215-2.423-.88-5.186-3.54-4.672l-25.505 4.922c-2.396.462-4.435-1.77-3.759-4.114l16.646-57.705c.677-2.35-1.37-4.583-3.769-4.113Z"></path></svg>
+</file>
+
+<file path="Ramacon (Conferência)/README.md">
+# React + TypeScript + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+
+```js
+export default tseslint.config({
+  extends: [
+    // Remove ...tseslint.configs.recommended and replace with this
+    ...tseslint.configs.recommendedTypeChecked,
+    // Alternatively, use this for stricter rules
+    ...tseslint.configs.strictTypeChecked,
+    // Optionally, add this for stylistic rules
+    ...tseslint.configs.stylisticTypeChecked,
+  ],
+  languageOptions: {
+    // other options...
+    parserOptions: {
+      project: ['./tsconfig.node.json', './tsconfig.app.json'],
+      tsconfigRootDir: import.meta.dirname,
+    },
+  },
+})
+```
+
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default tseslint.config({
+  plugins: {
+    // Add the react-x and react-dom plugins
+    'react-x': reactX,
+    'react-dom': reactDom,
+  },
+  rules: {
+    // other rules...
+    // Enable its recommended typescript rules
+    ...reactX.configs['recommended-typescript'].rules,
+    ...reactDom.configs.recommended.rules,
+  },
+})
+```
+</file>
+
+<file path="Ramacon (Conferência)/src/App.css">
+#root {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Ajustes para maximizar o espaço do gráfico */
+.recharts-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.recharts-surface {
+  overflow: visible;
+}
+
+.recharts-cartesian-grid {
+  transform: translateX(-5px);
+}
+
+.recharts-layer.recharts-cartesian-axis-tick text {
+  font-size: 24px !important;
+  font-weight: bold !important;
+  fill: #333 !important;
+}
+
+@media (max-width: 768px) {
+  .recharts-layer.recharts-cartesian-axis-tick text {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .recharts-layer.recharts-cartesian-axis-tick text {
+    font-size: 12px;
+  }
+}
+</file>
+
+<file path="Ramacon (Conferência)/src/App.tsx">
+"use client"
+
+import { Box, Flex, Text, Image } from "@chakra-ui/react"
+import { Bar, BarChart, XAxis, YAxis, ResponsiveContainer, CartesianGrid, Cell } from "recharts" 
+import { useState, useEffect, useMemo, useRef } from "react"
+import "./App.css"
+import logoWms from '../src/assets/expertosbranco.png'
+
+interface ChartData {
+  Usuario: string
+  QtdSku: number
+  QtdItens?: number
+  QtdPedidos?: number
+}
+
+function App() {
+  const [data, setData] = useState<ChartData[]>([])
+  const [chartKey, setChartKey] = useState<"QtdSku" | "QtdItens" | "QtdPedidos">("QtdSku")
+  const [currentTime, setCurrentTime] = useState(new Date())
+  const [hideCursor, setHideCursor] = useState(false)
+
+  const prevOrder = useRef<string[]>([])
+
+  useEffect(() => {
+    const timer = setInterval(() => setCurrentTime(new Date()), 1000)
+    return () => clearInterval(timer)
+  }, [])
+
+  useEffect(() => {
+    const goFullscreen = () => {
+      const el = document.documentElement
+      if (el.requestFullscreen) {
+        el.requestFullscreen().catch(() => {})
+      }
+    }
+    goFullscreen()
+  }, [])
+
+  useEffect(() => {
+    let timeout: any
+    const handleMove = () => {
+      setHideCursor(false)
+      clearTimeout(timeout)
+      timeout = setTimeout(() => setHideCursor(true), 3000)
+    }
+    window.addEventListener("mousemove", handleMove)
+    handleMove()
+    return () => window.removeEventListener("mousemove", handleMove)
+  }, [])
+
+  useEffect(() => {
+    const fetchData = () => {
+      fetch("http://192.168.0.3:3002/acompanhamento/conferencia")
+        .then((response) => response.json())
+        .then((fetchedData) => {
+          const filteredData = fetchedData.filter((item: ChartData) => 
+            item.Usuario && 
+            item.Usuario.trim() !== "" && 
+            item.Usuario.toUpperCase() !== "EXCLUIDO" &&
+            item.Usuario.toUpperCase() !== "EXCLUÍDO"
+          )
+          setData(filteredData)
+        })
+        .catch((error) => console.error("Error fetching data:", error))
+    }
+    fetchData()
+    const interval = setInterval(fetchData, 60000)
+    return () => clearInterval(interval)
+  }, [])
+
+  const sortedData = useMemo(() => {
+    return [...data].sort((a, b) => (b[chartKey] || 0) - (a[chartKey] || 0))
+  }, [data, chartKey])
+
+  const chartKeyDynamic = useMemo(() => {
+    const currentOrder = sortedData.map(i => i.Usuario)
+    const changed = JSON.stringify(currentOrder) !== JSON.stringify(prevOrder.current)
+    prevOrder.current = currentOrder
+    return changed ? currentOrder.join("-") : "static"
+  }, [sortedData])
+
+  const handleChartKeyChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    setChartKey(event.target.value as "QtdSku" | "QtdItens" | "QtdPedidos")
+  }
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setChartKey((prev) => (prev === "QtdPedidos" ? "QtdSku" : "QtdPedidos"))
+    }, 15000)
+    return () => clearInterval(interval)
+  }, [])
+
+  const totalSku = sortedData.reduce((acc, curr) => acc + (curr.QtdSku || 0), 0)
+  const totalItens = sortedData.reduce((acc, curr) => acc + (curr.QtdItens || 0), 0)
+  const totalPedidos = sortedData.reduce((acc, curr) => acc + (curr.QtdPedidos || 0), 0)
+
+  const formatNumber = (value: number) => {
+    return value?.toLocaleString('pt-BR') || '0'
+  }
+
+  return (
+    <Box 
+      h="100vh" 
+      display="flex" 
+      flexDirection="column" 
+      overflow="hidden" 
+      bg="#050505"
+      cursor={hideCursor ? "none" : "default"}
+    >
+
+      {/* HEADER */}
+      <Flex 
+        bg="rgba(0,0,0,0.85)"
+        color="white" 
+        h="70px" 
+        alignItems="center" 
+        px={6} 
+        justifyContent="space-between"
+        borderBottom="2px solid #1E3A8A"
+        flexShrink={0}
+        style={{ backdropFilter: "blur(6px)" }}
+      >
+        <Flex alignItems="center" gap={3}>
+          <Image src={logoWms} alt="WMS Expert Logo" h="50px" filter="brightness(0) invert(1)" />
+          <Box>
+            <Text fontSize="xs" color="rgba(255,255,255,0.7)">WMS EXPERT</Text>
+            <Text fontSize="sm" fontWeight="bold" color="white">Sistema de Gestão</Text>
+          </Box>
+        </Flex>
+
+        <Box textAlign="center">
+          <Text 
+            fontSize="2xl" 
+            textTransform="uppercase" 
+            fontWeight="900" 
+            letterSpacing="4px"
+          >
+            PAINEL DE CONFERÊNCIA
+          </Text>
+          <Text fontSize="xs" color="#60A5FA">PRODUTIVIDADE EM TEMPO REAL</Text>
+        </Box>
+
+        <select 
+          value={chartKey} 
+          onChange={handleChartKeyChange} 
+          style={{ 
+            background: '#1E3A8A',
+            padding: "8px 14px", 
+            fontSize: "13px", 
+            fontWeight: "bold",
+            border: "2px solid #60A5FA", 
+            borderRadius: "8px",
+            color: 'white',
+            cursor: 'pointer',
+            transition: "all 0.3s ease"
+          }}
+        >
+          <option value="QtdSku">📊 Quantidade de SKUs</option>
+          <option value="QtdItens">📦 Quantidade de Itens</option>
+          <option value="QtdPedidos">🎯 Quantidade de Pedidos</option>
+        </select>
+      </Flex>
+      
+      {/* CHART AREA */}
+      <Box flex={1} p={4} minH={0} overflow="hidden">
+        <Box 
+          w="100%" 
+          h="100%" 
+          bg="rgba(255,255,255,0.96)"
+          borderRadius="16px" 
+          p={4}
+          boxShadow="0 10px 40px rgba(0,0,0,0.35)"
+          style={{ backdropFilter: "blur(6px)" }}
+          position="relative"
+        >
+
+          {/* 🥇 TOP 1 FLOATING INDICATOR */}
+          {sortedData[0] && (
+            <Box
+              position="absolute"
+              top="20px"
+              right="40px"
+              zIndex={20} // Aumentado para garantir sobreposição
+              textAlign="right"
+              style={{ animation: "pulse 1.5s infinite" }}
+              pointerEvents="none"
+            >
+              <Text fontSize="lg" fontWeight="900" color="#22C55E">
+                🥇 TOP 1
+              </Text>
+              <Text fontSize="md" fontWeight="bold" color="#000">
+                {sortedData[0].Usuario}
+              </Text>
+            </Box>
+          )}
+
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart
+              key={chartKeyDynamic}
+              layout="vertical"
+              data={sortedData}
+              // AJUSTADO: margin right aumentada para 200 para evitar que as barras toquem no TOP 1
+              margin={{ top: 5, right: 200, left: 20, bottom: 5 }} 
+              barCategoryGap={6}
+            >
+              <CartesianGrid stroke="#E5E7EB" strokeOpacity={0.4} horizontal={false} />
+              <XAxis type="number" hide />
+              <YAxis 
+                dataKey="Usuario" 
+                type="category" 
+                // AJUSTADO: width de 180 e interval 0 para não cortar nomes
+                width={180} 
+                interval={0}
+                tick={{ 
+                  fontSize: 12, 
+                  fontWeight: '700', 
+                  fill: '#1E3A8A'
+                }}
+                axisLine={false}
+                tickLine={false}
+              />
+
+              <Bar
+                dataKey={chartKey}
+                radius={[0, 6, 6, 0]}
+                maxBarSize={45} // Barras mais encorpadas
+                isAnimationActive={true}
+                animationDuration={800}
+                animationEasing="ease-out"
+                label={(props: any) => {
+                  const { x, y, width, value, index, height } = props;
+                  return (
+                    <text 
+                      x={x + width + 8} 
+                      y={y + (height / 2) + 5} 
+                      fill={index === 0 ? "#22C55E" : "#000000"} 
+                      fontSize={index === 0 ? "16" : "14"} 
+                      fontWeight="900" 
+                      textAnchor="start"
+                      style={{ fontFamily: 'Arial Black, sans-serif' }}
+                    >
+                      {formatNumber(value)}
+                    </text>
+                  );
+                }}
+              >
+                {sortedData.map((_entry, index) => (
+                  <Cell 
+                    key={`cell-${index}`} 
+                    fill={
+                      index === 0 ? "#22C55E" :
+                      index === 1 ? "#3B82F6" :
+                      index === 2 ? "#6366F1" :
+                      "#93C5FD"
+                    }
+                  />
+                ))}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </Box>
+      </Box>
+
+      {/* FOOTER */}
+      <Flex 
+        bg="rgba(0,0,0,0.9)"
+        h="45px" 
+        align="center" 
+        justify="space-between" 
+        px={6} 
+        color="white" 
+        fontSize="xs"
+        borderTop="2px solid #1E3A8A"
+        flexShrink={0}
+      >
+        <Flex gap={8}>
+          <Box textAlign="center">
+            <Text fontSize="10px" letterSpacing="1px" color="#60A5FA">TOTAL SKUs</Text>
+            <Text fontWeight="bold">{formatNumber(totalSku)}</Text>
+          </Box>
+          <Box textAlign="center">
+            <Text fontSize="10px" letterSpacing="1px" color="#60A5FA">TOTAL ITENS</Text>
+            <Text fontWeight="bold">{formatNumber(totalItens)}</Text>
+          </Box>
+          <Box textAlign="center">
+            <Text fontSize="10px" letterSpacing="1px" color="#60A5FA">TOTAL PEDIDOS</Text>
+            <Text fontWeight="bold">{formatNumber(totalPedidos)}</Text>
+          </Box>
+        </Flex>
+        
+        <Text fontWeight="bold" color="#60A5FA">
+          🚀 MONITORAMENTO EM TEMPO REAL 🚀
+        </Text>
+        
+        <Text fontWeight="bold" fontFamily="monospace">
+          📅 {currentTime.toLocaleDateString('pt-BR')} | ⏰ {currentTime.toLocaleTimeString('pt-BR')}
+        </Text>
+      </Flex>
+
+      <style>
+        {`
+          @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.15); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+          }
+        `}
+      </style>
+    </Box>
+  )
+}
+
+export default App
+</file>
+
+<file path="Ramacon (Conferência)/src/assets/react.svg">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="35.93" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 228"><path fill="#00D8FF" d="M210.483 73.824a171.49 171.49 0 0 0-8.24-2.597c.465-1.9.893-3.777 1.273-5.621c6.238-30.281 2.16-54.676-11.769-62.708c-13.355-7.7-35.196.329-57.254 19.526a171.23 171.23 0 0 0-6.375 5.848a155.866 155.866 0 0 0-4.241-3.917C100.759 3.829 77.587-4.822 63.673 3.233C50.33 10.957 46.379 33.89 51.995 62.588a170.974 170.974 0 0 0 1.892 8.48c-3.28.932-6.445 1.924-9.474 2.98C17.309 83.498 0 98.307 0 113.668c0 15.865 18.582 31.778 46.812 41.427a145.52 145.52 0 0 0 6.921 2.165a167.467 167.467 0 0 0-2.01 9.138c-5.354 28.2-1.173 50.591 12.134 58.266c13.744 7.926 36.812-.22 59.273-19.855a145.567 145.567 0 0 0 5.342-4.923a168.064 168.064 0 0 0 6.92 6.314c21.758 18.722 43.246 26.282 56.54 18.586c13.731-7.949 18.194-32.003 12.4-61.268a145.016 145.016 0 0 0-1.535-6.842c1.62-.48 3.21-.974 4.76-1.488c29.348-9.723 48.443-25.443 48.443-41.52c0-15.417-17.868-30.326-45.517-39.844Zm-6.365 70.984c-1.4.463-2.836.91-4.3 1.345c-3.24-10.257-7.612-21.163-12.963-32.432c5.106-11 9.31-21.767 12.459-31.957c2.619.758 5.16 1.557 7.61 2.4c23.69 8.156 38.14 20.213 38.14 29.504c0 9.896-15.606 22.743-40.946 31.14Zm-10.514 20.834c2.562 12.94 2.927 24.64 1.23 33.787c-1.524 8.219-4.59 13.698-8.382 15.893c-8.067 4.67-25.32-1.4-43.927-17.412a156.726 156.726 0 0 1-6.437-5.87c7.214-7.889 14.423-17.06 21.459-27.246c12.376-1.098 24.068-2.894 34.671-5.345a134.17 134.17 0 0 1 1.386 6.193ZM87.276 214.515c-7.882 2.783-14.16 2.863-17.955.675c-8.075-4.657-11.432-22.636-6.853-46.752a156.923 156.923 0 0 1 1.869-8.499c10.486 2.32 22.093 3.988 34.498 4.994c7.084 9.967 14.501 19.128 21.976 27.15a134.668 134.668 0 0 1-4.877 4.492c-9.933 8.682-19.886 14.842-28.658 17.94ZM50.35 144.747c-12.483-4.267-22.792-9.812-29.858-15.863c-6.35-5.437-9.555-10.836-9.555-15.216c0-9.322 13.897-21.212 37.076-29.293c2.813-.98 5.757-1.905 8.812-2.773c3.204 10.42 7.406 21.315 12.477 32.332c-5.137 11.18-9.399 22.249-12.634 32.792a134.718 134.718 0 0 1-6.318-1.979Zm12.378-84.26c-4.811-24.587-1.616-43.134 6.425-47.789c8.564-4.958 27.502 2.111 47.463 19.835a144.318 144.318 0 0 1 3.841 3.545c-7.438 7.987-14.787 17.08-21.808 26.988c-12.04 1.116-23.565 2.908-34.161 5.309a160.342 160.342 0 0 1-1.76-7.887Zm110.427 27.268a347.8 347.8 0 0 0-7.785-12.803c8.168 1.033 15.994 2.404 23.343 4.08c-2.206 7.072-4.956 14.465-8.193 22.045a381.151 381.151 0 0 0-7.365-13.322Zm-45.032-43.861c5.044 5.465 10.096 11.566 15.065 18.186a322.04 322.04 0 0 0-30.257-.006c4.974-6.559 10.069-12.652 15.192-18.18ZM82.802 87.83a323.167 323.167 0 0 0-7.227 13.238c-3.184-7.553-5.909-14.98-8.134-22.152c7.304-1.634 15.093-2.97 23.209-3.984a321.524 321.524 0 0 0-7.848 12.897Zm8.081 65.352c-8.385-.936-16.291-2.203-23.593-3.793c2.26-7.3 5.045-14.885 8.298-22.6a321.187 321.187 0 0 0 7.257 13.246c2.594 4.48 5.28 8.868 8.038 13.147Zm37.542 31.03c-5.184-5.592-10.354-11.779-15.403-18.433c4.902.192 9.899.29 14.978.29c5.218 0 10.376-.117 15.453-.343c-4.985 6.774-10.018 12.97-15.028 18.486Zm52.198-57.817c3.422 7.8 6.306 15.345 8.596 22.52c-7.422 1.694-15.436 3.058-23.88 4.071a382.417 382.417 0 0 0 7.859-13.026a347.403 347.403 0 0 0 7.425-13.565Zm-16.898 8.101a358.557 358.557 0 0 1-12.281 19.815a329.4 329.4 0 0 1-23.444.823c-7.967 0-15.716-.248-23.178-.732a310.202 310.202 0 0 1-12.513-19.846h.001a307.41 307.41 0 0 1-10.923-20.627a310.278 310.278 0 0 1 10.89-20.637l-.001.001a307.318 307.318 0 0 1 12.413-19.761c7.613-.576 15.42-.876 23.31-.876H128c7.926 0 15.743.303 23.354.883a329.357 329.357 0 0 1 12.335 19.695a358.489 358.489 0 0 1 11.036 20.54a329.472 329.472 0 0 1-11 20.722Zm22.56-122.124c8.572 4.944 11.906 24.881 6.52 51.026c-.344 1.668-.73 3.367-1.15 5.09c-10.622-2.452-22.155-4.275-34.23-5.408c-7.034-10.017-14.323-19.124-21.64-27.008a160.789 160.789 0 0 1 5.888-5.4c18.9-16.447 36.564-22.941 44.612-18.3ZM128 90.808c12.625 0 22.86 10.235 22.86 22.86s-10.235 22.86-22.86 22.86s-22.86-10.235-22.86-22.86s10.235-22.86 22.86-22.86Z"></path></svg>
+</file>
+
+<file path="Ramacon (Conferência)/src/index.css">
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow: hidden;
+}
+</file>
+
+<file path="Ramacon (Conferência)/src/main.tsx">
+import { ChakraProvider, defaultSystem } from "@chakra-ui/react"
+import { ThemeProvider } from "next-themes"
+import React from "react"
+import ReactDOM from "react-dom/client"
+import App from "./App"
+
+ReactDOM.createRoot(document.getElementById("root")!).render(
+  <React.StrictMode>
+    <ChakraProvider value={defaultSystem}>
+      <ThemeProvider attribute="class" disableTransitionOnChange>
+        <App />
+      </ThemeProvider>
+    </ChakraProvider>
+  </React.StrictMode>,
+)
+</file>
+
+<file path="Ramacon (Conferência)/src/vite-env.d.ts">
+/// <reference types="vite/client" />
+</file>
+
+<file path="Ramacon (Conferência)/tsconfig.app.json">
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true
+  },
+  "include": ["src"]
+}
+</file>
+
+<file path="Ramacon (Conferência)/tsconfig.json">
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}
+</file>
+
+<file path="Ramacon (Conferência)/tsconfig.node.json">
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true
+  },
+  "include": ["vite.config.ts"]
+}
+</file>
+
+<file path="Ramacon (Conferência)/vite.config.ts">
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react()],
+})
+</file>
+
+<file path="Ramacon (Separação)/.gitignore">
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+</file>
+
+<file path="Ramacon (Separação)/eslint.config.js">
+import js from '@eslint/js'
+import globals from 'globals'
+import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
+import tseslint from 'typescript-eslint'
+
+export default tseslint.config(
+  { ignores: ['dist'] },
+  {
+    extends: [js.configs.recommended, ...tseslint.configs.recommended],
+    files: ['**/*.{ts,tsx}'],
+    languageOptions: {
+      ecmaVersion: 2020,
+      globals: globals.browser,
+    },
+    plugins: {
+      'react-hooks': reactHooks,
+      'react-refresh': reactRefresh,
+    },
+    rules: {
+      ...reactHooks.configs.recommended.rules,
+      'react-refresh/only-export-components': [
+        'warn',
+        { allowConstantExport: true },
+      ],
+    },
+  },
+)
+</file>
+
+<file path="Ramacon (Separação)/index.html">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Separação</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+</file>
+
+<file path="Ramacon (Separação)/package.json">
+{
+  "name": "ramaco",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@chakra-ui/charts": "^3.19.2",
+    "@chakra-ui/react": "^3.19.2",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "framer-motion": "^12.16.0",
+    "next-themes": "^0.4.6",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.2",
+    "recharts": "^2.15.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.25.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "eslint": "^9.25.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^16.0.0",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.30.1",
+    "vite": "^6.3.5"
+  }
+}
+</file>
+
+<file path="Ramacon (Separação)/public/vite.svg">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="31.88" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 257"><defs><linearGradient id="IconifyId1813088fe1fbc01fb466" x1="-.828%" x2="57.636%" y1="7.652%" y2="78.411%"><stop offset="0%" stop-color="#41D1FF"></stop><stop offset="100%" stop-color="#BD34FE"></stop></linearGradient><linearGradient id="IconifyId1813088fe1fbc01fb467" x1="43.376%" x2="50.316%" y1="2.242%" y2="89.03%"><stop offset="0%" stop-color="#FFEA83"></stop><stop offset="8.333%" stop-color="#FFDD35"></stop><stop offset="100%" stop-color="#FFA800"></stop></linearGradient></defs><path fill="url(#IconifyId1813088fe1fbc01fb466)" d="M255.153 37.938L134.897 252.976c-2.483 4.44-8.862 4.466-11.382.048L.875 37.958c-2.746-4.814 1.371-10.646 6.827-9.67l120.385 21.517a6.537 6.537 0 0 0 2.322-.004l117.867-21.483c5.438-.991 9.574 4.796 6.877 9.62Z"></path><path fill="url(#IconifyId1813088fe1fbc01fb467)" d="M185.432.063L96.44 17.501a3.268 3.268 0 0 0-2.634 3.014l-5.474 92.456a3.268 3.268 0 0 0 3.997 3.378l24.777-5.718c2.318-.535 4.413 1.507 3.936 3.838l-7.361 36.047c-.495 2.426 1.782 4.5 4.151 3.78l15.304-4.649c2.372-.72 4.652 1.36 4.15 3.788l-11.698 56.621c-.732 3.542 3.979 5.473 5.943 2.437l1.313-2.028l72.516-144.72c1.215-2.423-.88-5.186-3.54-4.672l-25.505 4.922c-2.396.462-4.435-1.77-3.759-4.114l16.646-57.705c.677-2.35-1.37-4.583-3.769-4.113Z"></path></svg>
+</file>
+
+<file path="Ramacon (Separação)/README.md">
+# React + TypeScript + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+
+```js
+export default tseslint.config({
+  extends: [
+    // Remove ...tseslint.configs.recommended and replace with this
+    ...tseslint.configs.recommendedTypeChecked,
+    // Alternatively, use this for stricter rules
+    ...tseslint.configs.strictTypeChecked,
+    // Optionally, add this for stylistic rules
+    ...tseslint.configs.stylisticTypeChecked,
+  ],
+  languageOptions: {
+    // other options...
+    parserOptions: {
+      project: ['./tsconfig.node.json', './tsconfig.app.json'],
+      tsconfigRootDir: import.meta.dirname,
+    },
+  },
+})
+```
+
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default tseslint.config({
+  plugins: {
+    // Add the react-x and react-dom plugins
+    'react-x': reactX,
+    'react-dom': reactDom,
+  },
+  rules: {
+    // other rules...
+    // Enable its recommended typescript rules
+    ...reactX.configs['recommended-typescript'].rules,
+    ...reactDom.configs.recommended.rules,
+  },
+})
+```
+</file>
+
+<file path="Ramacon (Separação)/src/App.css">
+#root {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Ajustes para maximizar o espaço do gráfico */
+.recharts-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.recharts-surface {
+  overflow: visible;
+}
+
+
+.recharts-layer.recharts-cartesian-axis-tick text {
+  font-size: 20px !important;
+  font-weight: bold !important;
+  fill: #333 !important;
+}
+
+@media (max-width: 768px) {
+  .recharts-layer.recharts-cartesian-axis-tick text {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .recharts-layer.recharts-cartesian-axis-tick text {
+    font-size: 12px;
+  }
+}
+</file>
+
+<file path="Ramacon (Separação)/src/App.tsx">
+"use client"
+
+import { Box, Flex, Text, Image } from "@chakra-ui/react"
+import { Bar, BarChart, XAxis, YAxis, ResponsiveContainer, CartesianGrid, Cell, Tooltip } from "recharts"
+import { useState, useEffect, useMemo, useRef } from "react"
+import "./App.css"
+import logoWms from '../src/assets/expertosbranco.png'
+
+interface ChartData {
+  Usuario: string
+  QtdSku: number
+  QtdItens?: number
+  QtdPedidos?: number
+}
+
+interface Metas {
+  QtdSku: number
+  QtdItens: number
+  QtdPedidos: number
+}
+
+const METAS_DEFAULT: Metas = {
+  QtdSku: 200,
+  QtdItens: 13000,
+  QtdPedidos: 2080,
+}
+
+const LABEL_MAP: Record<string, string> = {
+  QtdSku: "SKUs",
+  QtdItens: "Itens",
+  QtdPedidos: "Pedidos",
+}
+
+const COLOR_MAP: Record<string, string> = {
+  QtdSku: "#3B82F6",
+  QtdItens: "#8B5CF6",
+  QtdPedidos: "#F59E0B",
+}
+
+const RANK_COLORS = ["#22C55E", "#3B82F6", "#6366F1", "#93C5FD"]
+const rankEmoji = ["🥇", "🥈", "🥉"]
+const formatNumber = (v: number) => v?.toLocaleString('pt-BR') || '0'
+
+// ─── Modal de configuração de metas ─────────────────────────────────────────
+function MetasModal({
+  metas,
+  onSave,
+  onClose,
+}: {
+  metas: Metas
+  onSave: (m: Metas) => void
+  onClose: () => void
+}) {
+  const [form, setForm] = useState({ ...metas })
+
+  const handleChange = (key: keyof Metas, val: string) => {
+    const num = parseInt(val.replace(/\D/g, ''), 10)
+    setForm(prev => ({ ...prev, [key]: isNaN(num) ? 0 : num }))
+  }
+
+  return (
+    <Box
+      position="fixed"
+      inset={0}
+      zIndex={1000}
+      display="flex"
+      alignItems="center"
+      justifyContent="center"
+      bg="rgba(0,0,0,0.75)"
+      onClick={onClose}
+    >
+      <Box
+        bg="#0A0F23"
+        border="1.5px solid #1E3A8A"
+        borderRadius="16px"
+        p={6}
+        w="360px"
+        onClick={(e: any) => e.stopPropagation()}
+        boxShadow="0 20px 60px rgba(0,0,0,0.8)"
+      >
+        <Flex justify="space-between" align="center" mb={5}>
+          <Text fontSize="16px" fontWeight="900" color="white" letterSpacing="1px">
+            ⚙️ Configurar Metas
+          </Text>
+          <Box
+            as="button"
+            color="rgba(255,255,255,0.4)"
+            fontSize="20px"
+            cursor="pointer"
+            onClick={onClose}
+            bg="transparent"
+            border="none"
+            lineHeight={1}
+            _hover={{ color: "white" }}
+          >
+            ✕
+          </Box>
+        </Flex>
+
+        {(["QtdSku", "QtdItens", "QtdPedidos"] as (keyof Metas)[]).map(key => (
+          <Box key={key} mb={4}>
+            <Text fontSize="11px" color="rgba(255,255,255,0.45)" letterSpacing="1px" textTransform="uppercase" mb={1}>
+              Meta {LABEL_MAP[key]}
+            </Text>
+            <Box position="relative">
+              <Box
+                position="absolute"
+                left={3}
+                top="50%"
+                style={{ transform: "translateY(-50%)" }}
+                w="8px" h="8px" borderRadius="50%"
+                bg={COLOR_MAP[key]}
+              />
+              <input
+                type="text"
+                value={form[key].toLocaleString('pt-BR')}
+                onChange={e => handleChange(key, e.target.value)}
+                style={{
+                  width: "100%",
+                  background: "rgba(30,58,138,0.25)",
+                  border: `1.5px solid ${COLOR_MAP[key]}55`,
+                  borderRadius: "8px",
+                  color: "white",
+                  fontSize: "18px",
+                  fontWeight: "700",
+                  padding: "10px 12px 10px 28px",
+                  outline: "none",
+                  boxSizing: "border-box",
+                  fontFamily: "monospace",
+                }}
+                onFocus={e => (e.target.style.borderColor = COLOR_MAP[key])}
+                onBlur={e => (e.target.style.borderColor = `${COLOR_MAP[key]}55`)}
+              />
+            </Box>
+          </Box>
+        ))}
+
+        <Flex gap={3} mt={6}>
+          <Box
+            as="button"
+            flex={1}
+            py={3}
+            borderRadius="8px"
+            bg="rgba(255,255,255,0.06)"
+            border="1px solid rgba(255,255,255,0.12)"
+            color="rgba(255,255,255,0.5)"
+            fontSize="13px"
+            fontWeight="700"
+            cursor="pointer"
+            onClick={onClose}
+          >
+            Cancelar
+          </Box>
+          <Box
+            as="button"
+            flex={2}
+            py={3}
+            borderRadius="8px"
+            bg="#1E3A8A"
+            border="1.5px solid #3B82F6"
+            color="white"
+            fontSize="13px"
+            fontWeight="800"
+            cursor="pointer"
+            onClick={() => { onSave(form); onClose() }}
+            style={{ letterSpacing: "1px" }}
+          >
+            ✅ SALVAR METAS
+          </Box>
+        </Flex>
+      </Box>
+    </Box>
+  )
+}
+
+// ─── Tooltip ─────────────────────────────────────────────────────────────────
+function CustomTooltip({ active, payload, chartKey, metas }: any) {
+  if (!active || !payload?.length) return null
+  const d = payload[0].payload as ChartData
+  const meta = metas[chartKey]
+  const valor = (d[chartKey as keyof ChartData] as number) || 0
+  const pct = Math.min(Math.round((valor / meta) * 100), 100)
+  const cor = pct >= 100 ? "#22C55E" : pct >= 70 ? "#F59E0B" : "#EF4444"
+  return (
+    <Box
+      bg="rgba(6,10,25,0.97)"
+      border="1px solid #1E3A8A"
+      borderRadius="10px"
+      p={3}
+      minW="190px"
+      boxShadow="0 4px 24px rgba(0,0,0,0.6)"
+    >
+      <Text fontSize="13px" fontWeight="800" color="white" mb={1}>{d.Usuario}</Text>
+      <Text fontSize="12px" color="#60A5FA" mb={1}>
+        {LABEL_MAP[chartKey]}: <b style={{ color: "white" }}>{formatNumber(valor)}</b>
+      </Text>
+      <Text fontSize="12px" color="#60A5FA" mb={2}>
+        Meta: <b style={{ color: "white" }}>{formatNumber(meta)}</b>
+      </Text>
+      <Box bg="#1E3A8A" borderRadius="4px" h="6px" w="100%" overflow="hidden">
+        <Box bg={cor} h="100%" w={`${pct}%`} style={{ transition: "width 0.4s" }} />
+      </Box>
+      <Text fontSize="10px" color={cor} mt={1}>{pct}% da meta atingida</Text>
+    </Box>
+  )
+}
+
+// ─── Label barra (valor + barra de meta) ─── CORRIGIDO ─────────────────────
+function MetaLabel({ x, y, width, height, value, index, chartKey, metas }: any) {
+  if (value == null) return null
+  const meta = metas[chartKey]
+  const pct = Math.min((value / meta) * 100, 100)
+  const cor = index === 0 ? "#22C55E" : pct >= 100 ? "#22C55E" : pct >= 70 ? "#F59E0B" : "#EF4444"
+  const barW = 80
+  const barH = 6
+  // Ajustado: valor mais à esquerda, barra mais à direita
+  const numX = x + width + 8
+  const barX = numX + 70
+  const barY = y + height / 2 - barH / 2
+
+  return (
+    <g>
+      <text x={numX} y={y + height / 2 + 4}
+        fill={index === 0 ? "#22C55E" : "#E2E8F0"}
+        fontSize={index === 0 ? "14" : "12"}
+        fontWeight="800" textAnchor="start"
+        style={{ fontFamily: 'Arial Black, sans-serif' }}
+      >
+        {formatNumber(value)}
+      </text>
+      <rect x={barX} y={barY} width={barW} height={barH} rx={3} fill="#1E3A8A" />
+      <rect x={barX} y={barY} width={(barW * pct) / 100} height={barH} rx={3} fill={cor} />
+      <text x={barX + barW + 6} y={barY + barH - 1}
+        fill={cor} fontSize="10" fontWeight="700" textAnchor="start"
+      >
+        {Math.round(pct)}%
+      </text>
+    </g>
+  )
+}
+
+// ─── YAxis Tick customizado — CORRIGIDO (sem sobreposição) ─────────────────
+function CustomYTick({ x, y, payload, index }: any) {
+  const nome = payload?.value ?? ""
+  const isTop3 = index < 3
+  const isTop1 = index === 0
+  const rankText = index < 3 ? rankEmoji[index] : `${index + 1}º`
+  
+  // Posições corrigidas para não sobrepor
+  const rankX = -x + 8
+  const nomeX = -x + (index < 3 ? 38 : 44)
+
+  return (
+    <g transform={`translate(${x},${y})`}>
+      {/* Rank/Emoji */}
+      <text
+        x={rankX}
+        y={4}
+        fill={isTop3 ? RANK_COLORS[index] : "rgba(255,255,255,0.4)"}
+        fontSize={isTop3 ? "14" : "11"}
+        fontWeight="700"
+        dominantBaseline="middle"
+      >
+        {rankText}
+      </text>
+      {/* Nome do usuário - agora bem posicionado */}
+      <text
+        x={nomeX}
+        y={4}
+        fill={isTop1 ? "#22C55E" : "rgba(255,255,255,0.85)"}
+        fontSize={isTop1 ? "13" : "11"}
+        fontWeight={isTop1 ? "800" : "600"}
+        dominantBaseline="middle"
+      >
+        {nome}
+      </text>
+    </g>
+  )
+}
+
+function App() {
+  const [data, setData] = useState<ChartData[]>([])
+  const [chartKey, setChartKey] = useState<"QtdSku" | "QtdItens" | "QtdPedidos">("QtdSku")
+  const [currentTime, setCurrentTime] = useState(new Date())
+  const [hideCursor, setHideCursor] = useState(false)
+  const [lastUpdate, setLastUpdate] = useState<Date | null>(null)
+  const [isLive, setIsLive] = useState(true)
+  const [metas, setMetas] = useState<Metas>(METAS_DEFAULT)
+  const [showMetasModal, setShowMetasModal] = useState(false)
+  const prevOrder = useRef<string[]>([])
+
+  // ─── Relógio ────────────────────────────────────────────────────────────────
+  useEffect(() => {
+    const t = setInterval(() => setCurrentTime(new Date()), 1000)
+    return () => clearInterval(t)
+  }, [])
+
+  // ─── Fullscreen ─────────────────────────────────────────────────────────────
+  useEffect(() => {
+    document.documentElement.requestFullscreen?.().catch(() => {})
+  }, [])
+
+  // ─── Cursor auto-hide ────────────────────────────────────────────────────────
+  useEffect(() => {
+    let timeout: any
+    const handleMove = () => {
+      setHideCursor(false)
+      clearTimeout(timeout)
+      timeout = setTimeout(() => setHideCursor(true), 3000)
+    }
+    window.addEventListener("mousemove", handleMove)
+    handleMove()
+    return () => window.removeEventListener("mousemove", handleMove)
+  }, [])
+
+  // ─── Fetch dados ─────────────────────────────────────────────────────────────
+  useEffect(() => {
+    const fetchData = () => {
+      setIsLive(false)
+      fetch("http://192.168.50.95:3002/acompanhamento/separacao")
+        .then(r => r.json())
+        .then((raw: ChartData[]) => {
+          setData(
+            raw.filter(i =>
+              i.Usuario?.trim() &&
+              !["EXCLUIDO", "EXCLUÍDO"].includes(i.Usuario.toUpperCase())
+            )
+          )
+          setLastUpdate(new Date())
+          setIsLive(true)
+        })
+        .catch(err => {
+          console.error("Erro:", err)
+          setIsLive(false)
+        })
+    }
+    fetchData()
+    const iv = setInterval(fetchData, 60000)
+    return () => clearInterval(iv)
+  }, [])
+
+  // ─── Auto-rotação de métrica ─────────────────────────────────────────────────
+  useEffect(() => {
+    const iv = setInterval(() =>
+      setChartKey(prev =>
+        prev === "QtdSku" ? "QtdItens" : prev === "QtdItens" ? "QtdPedidos" : "QtdSku"
+      ), 15000)
+    return () => clearInterval(iv)
+  }, [])
+
+  const sortedData = useMemo(() =>
+    [...data].sort((a, b) => (b[chartKey] || 0) - (a[chartKey] || 0)),
+    [data, chartKey]
+  )
+
+  const chartKeyDynamic = useMemo(() => {
+    const cur = sortedData.map(i => i.Usuario)
+    const changed = JSON.stringify(cur) !== JSON.stringify(prevOrder.current)
+    prevOrder.current = cur
+    return changed ? cur.join("-") : "static"
+  }, [sortedData])
+
+  const totalSku = sortedData.reduce((acc, c) => acc + (c.QtdSku || 0), 0)
+  const totalItens = sortedData.reduce((acc, c) => acc + (c.QtdItens || 0), 0)
+  const totalPedidos = sortedData.reduce((acc, c) => acc + (c.QtdPedidos || 0), 0)
+
+  const totais: Record<string, number> = {
+    QtdSku: totalSku,
+    QtdItens: totalItens,
+    QtdPedidos: totalPedidos,
+  }
+
+  const metaGeral = metas[chartKey]
+  const pctGeral = Math.min(Math.round((totais[chartKey] / metaGeral) * 100), 100)
+  const corGeral = pctGeral >= 100 ? "#22C55E" : pctGeral >= 70 ? "#F59E0B" : "#EF4444"
+
+  // Largura ajustada para acomodar melhor os nomes
+  const YAXIS_WIDTH = 240
+
+  return (
+    <Box
+      h="100vh"
+      display="flex"
+      flexDirection="column"
+      overflow="hidden"
+      bg="#04070F"
+      cursor={hideCursor ? "none" : "default"}
+      style={{ fontFamily: "'Inter','Segoe UI',sans-serif" }}
+    >
+      {/* ── MODAL METAS ── */}
+      {showMetasModal && (
+        <MetasModal
+          metas={metas}
+          onSave={setMetas}
+          onClose={() => setShowMetasModal(false)}
+        />
+      )}
+
+      {/* ── HEADER ── */}
+      <Flex
+        bg="rgba(4,7,15,0.97)"
+        color="white"
+        h="68px"
+        alignItems="center"
+        px={6}
+        justifyContent="space-between"
+        borderBottom="1.5px solid rgba(30,58,138,0.7)"
+        flexShrink={0}
+      >
+        {/* Logo */}
+        <Flex alignItems="center" gap={3} minW="260px">
+          <Image src={logoWms} alt="Logo" h="42px" filter="brightness(0) invert(1)" />
+          <Box>
+            <Text fontSize="10px" color="rgba(255,255,255,0.4)" letterSpacing="2px" textTransform="uppercase">
+              WMS Expert
+            </Text>
+            <Text fontSize="13px" fontWeight="700" color="white">Sistema de Gestão</Text>
+          </Box>
+        </Flex>
+
+        {/* Título central */}
+        <Box textAlign="center">
+          <Text fontSize="18px" fontWeight="900" letterSpacing="5px" textTransform="uppercase" color="white">
+            Painel de Separação
+          </Text>
+          <Flex align="center" justify="center" gap={2}>
+            <Box
+              w="7px" h="7px" borderRadius="50%"
+              bg={isLive ? "#22C55E" : "#EF4444"}
+              style={{ animation: isLive ? "livePulse 1.4s infinite" : "none" }}
+            />
+            <Text fontSize="10px" color={isLive ? "#22C55E" : "#EF4444"} letterSpacing="1px" textTransform="uppercase">
+              {isLive ? "Ao vivo" : "Sem sinal"}
+            </Text>
+            {lastUpdate && (
+              <Text fontSize="10px" color="rgba(255,255,255,0.3)" ml={2}>
+                · atualizado {lastUpdate.toLocaleTimeString('pt-BR')}
+              </Text>
+            )}
+          </Flex>
+        </Box>
+
+        {/* Direita: botão metas + seletor */}
+        <Flex alignItems="center" gap={3} minW="260px" justify="flex-end">
+          {/* Botão configurar metas */}
+          <Box
+            as="button"
+            onClick={() => setShowMetasModal(true)}
+            bg="rgba(30,58,138,0.35)"
+            border="1.5px solid rgba(96,165,250,0.5)"
+            borderRadius="8px"
+            color="rgba(255,255,255,0.8)"
+            fontSize="12px"
+            fontWeight="700"
+            px={3}
+            py="7px"
+            cursor="pointer"
+            style={{
+              letterSpacing: "0.5px",
+              transition: "all 0.2s",
+              whiteSpace: "nowrap",
+            }}
+            _hover={{ bg: "rgba(30,58,138,0.7)", borderColor: "#60A5FA", color: "white" }}
+          >
+            ⚙️ Metas
+          </Box>
+
+          <Box w="10px" h="10px" borderRadius="50%" bg={COLOR_MAP[chartKey]} style={{ transition: "background 0.5s" }} />
+
+          <select
+            value={chartKey}
+            onChange={e => setChartKey(e.target.value as any)}
+            style={{
+              background: "rgba(30,58,138,0.5)",
+              padding: "7px 12px",
+              fontSize: "12px",
+              fontWeight: "700",
+              border: `1.5px solid ${COLOR_MAP[chartKey]}`,
+              borderRadius: "8px",
+              color: "white",
+              cursor: "pointer",
+              outline: "none",
+              transition: "border-color 0.5s",
+            }}
+          >
+            <option value="QtdSku">SKUs Separados</option>
+            <option value="QtdItens">Itens Separados</option>
+            <option value="QtdPedidos">Pedidos Atendidos</option>
+          </select>
+        </Flex>
+      </Flex>
+
+      {/* ── CORPO ── */}
+      <Box flex={1} p="12px" minH={0} overflow="hidden" display="flex" gap="12px">
+        {/* Gráfico principal */}
+        <Box
+          flex={1}
+          bg="rgba(8,15,35,0.98)"
+          borderRadius="14px"
+          border="1px solid rgba(30,58,138,0.4)"
+          p={4}
+          position="relative"
+          overflow="hidden"
+        >
+          {/* Glow fundo */}
+          <Box
+            position="absolute" top="-60px" left="-60px"
+            w="300px" h="300px" borderRadius="50%"
+            bg={COLOR_MAP[chartKey]} opacity={0.04}
+            style={{ filter: "blur(60px)", pointerEvents: "none" }}
+          />
+
+          {/* TOP 1 badge */}
+          {sortedData[0] && (
+            <Flex
+              position="absolute" top="14px" right="18px" zIndex={20}
+              align="center" gap={2}
+              bg="rgba(34,197,94,0.12)"
+              border="1px solid rgba(34,197,94,0.4)"
+              borderRadius="8px" px={3} py={1}
+              style={{ animation: "pulse 2s infinite" }}
+              pointerEvents="none"
+            >
+              <Text fontSize="13px">🥇</Text>
+              <Box>
+                <Text fontSize="9px" color="#22C55E" letterSpacing="1px" fontWeight="700">LÍDER</Text>
+                <Text fontSize="11px" color="white" fontWeight="800">{sortedData[0].Usuario}</Text>
+              </Box>
+            </Flex>
+          )}
+
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart
+              key={chartKeyDynamic}
+              layout="vertical"
+              data={sortedData}
+              margin={{ top: 8, right: 210, left: 6, bottom: 8 }}
+              barCategoryGap={6}
+            >
+              <CartesianGrid stroke="rgba(30,58,138,0.15)" horizontal={false} />
+              <XAxis type="number" hide />
+              <YAxis
+                dataKey="Usuario"
+                type="category"
+                width={YAXIS_WIDTH}
+                interval={0}
+                tick={(props: any) => <CustomYTick {...props} />}
+                axisLine={false}
+                tickLine={false}
+              />
+              <Tooltip
+                content={<CustomTooltip chartKey={chartKey} metas={metas} />}
+                cursor={{ fill: "rgba(255,255,255,0.03)" }}
+              />
+              <Bar
+                dataKey={chartKey}
+                radius={[0, 6, 6, 0]}
+                maxBarSize={42}
+                isAnimationActive
+                animationDuration={700}
+                animationEasing="ease-out"
+                label={(props: any) => <MetaLabel {...props} chartKey={chartKey} metas={metas} />}
+              >
+                {sortedData.map((_e, i) => (
+                  <Cell
+                    key={`cell-${i}`}
+                    fill={
+                      i === 0 ? "#22C55E" :
+                      i === 1 ? "#3B82F6" :
+                      i === 2 ? "#6366F1" :
+                      "#1E3A8A"
+                    }
+                    opacity={i < 3 ? 1 : Math.max(0.5, 0.75 - i * 0.015)}
+                  />
+                ))}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </Box>
+
+        {/* Painel lateral KPIs */}
+        <Flex direction="column" gap="10px" w="220px" flexShrink={0}>
+          {/* Meta geral */}
+          <Box
+            bg="rgba(8,15,35,0.98)"
+            border={`1px solid ${corGeral}55`}
+            borderRadius="12px"
+            p={4}
+          >
+            <Text fontSize="10px" color="rgba(255,255,255,0.4)" letterSpacing="1px" textTransform="uppercase" mb={1}>
+              Meta Geral
+            </Text>
+            <Text fontSize="11px" color="rgba(255,255,255,0.45)" mb={2}>
+              {LABEL_MAP[chartKey]} · equipe
+            </Text>
+            <Text fontSize="28px" fontWeight="900" color={corGeral} lineHeight={1}>
+              {pctGeral}%
+            </Text>
+            <Box bg="rgba(255,255,255,0.07)" borderRadius="4px" h="6px" mt={2} mb={1} overflow="hidden">
+              <Box
+                bg={corGeral} h="100%" w={`${pctGeral}%`}
+                style={{ transition: "width 0.6s ease" }}
+              />
+            </Box>
+            <Text fontSize="10px" color="rgba(255,255,255,0.3)">
+              {formatNumber(totais[chartKey])} / {formatNumber(metaGeral)}
+            </Text>
+          </Box>
+
+          {/* KPIs clicáveis */}
+          {([
+            { label: "Total SKUs", value: totalSku, key: "QtdSku" as const },
+            { label: "Total Itens", value: totalItens, key: "QtdItens" as const },
+            { label: "Total Pedidos", value: totalPedidos, key: "QtdPedidos" as const },
+          ]).map(({ label, value, key }) => {
+            const active = key === chartKey
+            const pctCard = Math.min(Math.round((value / metas[key]) * 100), 100)
+            const corCard = pctCard >= 100 ? "#22C55E" : pctCard >= 70 ? "#F59E0B" : "#EF4444"
+            return (
+              <Box
+                key={key}
+                bg={active
+                  ? `rgba(${key === "QtdSku" ? "59,130,246" : key === "QtdItens" ? "139,92,246" : "245,158,11"},0.12)`
+                  : "rgba(8,15,35,0.98)"}
+                border={`1px solid ${active ? COLOR_MAP[key] + "88" : "rgba(30,58,138,0.3)"}`}
+                borderRadius="12px"
+                p={3}
+                cursor="pointer"
+                style={{ transition: "all 0.3s" }}
+                onClick={() => setChartKey(key)}
+              >
+                <Text fontSize="10px" color="rgba(255,255,255,0.4)" letterSpacing="1px" textTransform="uppercase" mb={1}>
+                  {label}
+                </Text>
+                <Text fontSize="20px" fontWeight="900" color={active ? COLOR_MAP[key] : "rgba(255,255,255,0.7)"}>
+                  {formatNumber(value)}
+                </Text>
+                {/* Mini barra de meta no cartão */}
+                <Box bg="rgba(255,255,255,0.07)" borderRadius="3px" h="4px" mt={1} mb={1} overflow="hidden">
+                  <Box bg={corCard} h="100%" w={`${pctCard}%`} style={{ transition: "width 0.6s" }} />
+                </Box>
+                <Text fontSize="9px" color={corCard}>
+                  {pctCard}% · meta {formatNumber(metas[key])}
+                </Text>
+                {active && (
+                  <Flex align="center" gap={1} mt={1}>
+                    <Box w="6px" h="6px" borderRadius="50%" bg={COLOR_MAP[key]} style={{ animation: "livePulse 1s infinite" }} />
+                    <Text fontSize="9px" color={COLOR_MAP[key]} letterSpacing="1px">EM EXIBIÇÃO</Text>
+                  </Flex>
+                )}
+              </Box>
+            )
+          })}
+
+          {/* Pódio */}
+          <Box
+            bg="rgba(8,15,35,0.98)"
+            border="1px solid rgba(30,58,138,0.3)"
+            borderRadius="12px"
+            p={3}
+            flex={1}
+            overflow="hidden"
+          >
+            <Text fontSize="10px" color="rgba(255,255,255,0.4)" letterSpacing="1px" textTransform="uppercase" mb={3}>
+              Pódio
+            </Text>
+            {sortedData.slice(0, 3).map((u, i) => {
+              const val = (u[chartKey] || 0) as number
+              const max = Math.max((sortedData[0]?.[chartKey] || 1) as number, 1)
+              return (
+                <Flex key={u.Usuario} align="center" gap={2} mb={i < 2 ? 3 : 0}>
+                  <Text fontSize="13px">{rankEmoji[i]}</Text>
+                  <Box flex={1} overflow="hidden">
+                    <Text fontSize="11px" fontWeight="700" color="white" style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      {u.Usuario}
+                    </Text>
+                    <Box bg="rgba(255,255,255,0.07)" borderRadius="3px" h="4px" mt={1} overflow="hidden">
+                      <Box bg={RANK_COLORS[i]} h="100%" w={`${(val / max) * 100}%`} style={{ transition: "width 0.6s" }} />
+                    </Box>
+                  </Box>
+                  <Text fontSize="11px" fontWeight="800" color={RANK_COLORS[i]} flexShrink={0}>
+                    {formatNumber(val)}
+                  </Text>
+                </Flex>
+              )
+            })}
+          </Box>
+        </Flex>
+      </Box>
+
+      {/* ── RODAPÉ ── */}
+      <Flex
+        bg="rgba(4,7,15,0.97)"
+        h="42px"
+        align="center"
+        justify="space-between"
+        px={6}
+        color="white"
+        fontSize="11px"
+        borderTop="1.5px solid rgba(30,58,138,0.5)"
+        flexShrink={0}
+      >
+        <Flex gap={6} align="center">
+          <Text color="rgba(255,255,255,0.35)">{sortedData.length} separadores ativos</Text>
+          <Text color="rgba(255, 255, 255, 0.2)">·</Text>
+          <Text color="rgba(255,255,255,0.35)">Atualiza a cada 60s</Text>
+        </Flex>
+
+        <Flex align="center" gap={2}>
+          <Box
+            w="6px" h="6px" borderRadius="50%"
+            bg={isLive ? "#22C55E" : "#EF4444"}
+            style={{ animation: isLive ? "livePulse 1.4s infinite" : "none" }}
+          />
+          <Text fontWeight="700" color={isLive ? "#22C55E" : "#EF4444"} letterSpacing="1px" textTransform="uppercase" fontSize="10px">
+            {isLive ? "Monitoramento ativo" : "Reconectando..."}
+          </Text>
+        </Flex>
+
+        <Text fontWeight="700" fontFamily="monospace" color="rgba(255,255,255,0.5)">
+          {currentTime.toLocaleDateString('pt-BR')} · {currentTime.toLocaleTimeString('pt-BR')}
+        </Text>
+      </Flex>
+
+      <style>{`
+        @keyframes pulse {
+          0% { transform: scale(1); opacity: 1; }
+          50% { transform: scale(1.05); opacity: 0.8; }
+          100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes livePulse {
+          0% { opacity: 1; }
+          50% { opacity: 0.3; }
+          100% { opacity: 1; }
+        }
+      `}</style>
+    </Box>
+  )
+}
+
+export default App
+</file>
+
+<file path="Ramacon (Separação)/src/assets/react.svg">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="35.93" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 228"><path fill="#00D8FF" d="M210.483 73.824a171.49 171.49 0 0 0-8.24-2.597c.465-1.9.893-3.777 1.273-5.621c6.238-30.281 2.16-54.676-11.769-62.708c-13.355-7.7-35.196.329-57.254 19.526a171.23 171.23 0 0 0-6.375 5.848a155.866 155.866 0 0 0-4.241-3.917C100.759 3.829 77.587-4.822 63.673 3.233C50.33 10.957 46.379 33.89 51.995 62.588a170.974 170.974 0 0 0 1.892 8.48c-3.28.932-6.445 1.924-9.474 2.98C17.309 83.498 0 98.307 0 113.668c0 15.865 18.582 31.778 46.812 41.427a145.52 145.52 0 0 0 6.921 2.165a167.467 167.467 0 0 0-2.01 9.138c-5.354 28.2-1.173 50.591 12.134 58.266c13.744 7.926 36.812-.22 59.273-19.855a145.567 145.567 0 0 0 5.342-4.923a168.064 168.064 0 0 0 6.92 6.314c21.758 18.722 43.246 26.282 56.54 18.586c13.731-7.949 18.194-32.003 12.4-61.268a145.016 145.016 0 0 0-1.535-6.842c1.62-.48 3.21-.974 4.76-1.488c29.348-9.723 48.443-25.443 48.443-41.52c0-15.417-17.868-30.326-45.517-39.844Zm-6.365 70.984c-1.4.463-2.836.91-4.3 1.345c-3.24-10.257-7.612-21.163-12.963-32.432c5.106-11 9.31-21.767 12.459-31.957c2.619.758 5.16 1.557 7.61 2.4c23.69 8.156 38.14 20.213 38.14 29.504c0 9.896-15.606 22.743-40.946 31.14Zm-10.514 20.834c2.562 12.94 2.927 24.64 1.23 33.787c-1.524 8.219-4.59 13.698-8.382 15.893c-8.067 4.67-25.32-1.4-43.927-17.412a156.726 156.726 0 0 1-6.437-5.87c7.214-7.889 14.423-17.06 21.459-27.246c12.376-1.098 24.068-2.894 34.671-5.345a134.17 134.17 0 0 1 1.386 6.193ZM87.276 214.515c-7.882 2.783-14.16 2.863-17.955.675c-8.075-4.657-11.432-22.636-6.853-46.752a156.923 156.923 0 0 1 1.869-8.499c10.486 2.32 22.093 3.988 34.498 4.994c7.084 9.967 14.501 19.128 21.976 27.15a134.668 134.668 0 0 1-4.877 4.492c-9.933 8.682-19.886 14.842-28.658 17.94ZM50.35 144.747c-12.483-4.267-22.792-9.812-29.858-15.863c-6.35-5.437-9.555-10.836-9.555-15.216c0-9.322 13.897-21.212 37.076-29.293c2.813-.98 5.757-1.905 8.812-2.773c3.204 10.42 7.406 21.315 12.477 32.332c-5.137 11.18-9.399 22.249-12.634 32.792a134.718 134.718 0 0 1-6.318-1.979Zm12.378-84.26c-4.811-24.587-1.616-43.134 6.425-47.789c8.564-4.958 27.502 2.111 47.463 19.835a144.318 144.318 0 0 1 3.841 3.545c-7.438 7.987-14.787 17.08-21.808 26.988c-12.04 1.116-23.565 2.908-34.161 5.309a160.342 160.342 0 0 1-1.76-7.887Zm110.427 27.268a347.8 347.8 0 0 0-7.785-12.803c8.168 1.033 15.994 2.404 23.343 4.08c-2.206 7.072-4.956 14.465-8.193 22.045a381.151 381.151 0 0 0-7.365-13.322Zm-45.032-43.861c5.044 5.465 10.096 11.566 15.065 18.186a322.04 322.04 0 0 0-30.257-.006c4.974-6.559 10.069-12.652 15.192-18.18ZM82.802 87.83a323.167 323.167 0 0 0-7.227 13.238c-3.184-7.553-5.909-14.98-8.134-22.152c7.304-1.634 15.093-2.97 23.209-3.984a321.524 321.524 0 0 0-7.848 12.897Zm8.081 65.352c-8.385-.936-16.291-2.203-23.593-3.793c2.26-7.3 5.045-14.885 8.298-22.6a321.187 321.187 0 0 0 7.257 13.246c2.594 4.48 5.28 8.868 8.038 13.147Zm37.542 31.03c-5.184-5.592-10.354-11.779-15.403-18.433c4.902.192 9.899.29 14.978.29c5.218 0 10.376-.117 15.453-.343c-4.985 6.774-10.018 12.97-15.028 18.486Zm52.198-57.817c3.422 7.8 6.306 15.345 8.596 22.52c-7.422 1.694-15.436 3.058-23.88 4.071a382.417 382.417 0 0 0 7.859-13.026a347.403 347.403 0 0 0 7.425-13.565Zm-16.898 8.101a358.557 358.557 0 0 1-12.281 19.815a329.4 329.4 0 0 1-23.444.823c-7.967 0-15.716-.248-23.178-.732a310.202 310.202 0 0 1-12.513-19.846h.001a307.41 307.41 0 0 1-10.923-20.627a310.278 310.278 0 0 1 10.89-20.637l-.001.001a307.318 307.318 0 0 1 12.413-19.761c7.613-.576 15.42-.876 23.31-.876H128c7.926 0 15.743.303 23.354.883a329.357 329.357 0 0 1 12.335 19.695a358.489 358.489 0 0 1 11.036 20.54a329.472 329.472 0 0 1-11 20.722Zm22.56-122.124c8.572 4.944 11.906 24.881 6.52 51.026c-.344 1.668-.73 3.367-1.15 5.09c-10.622-2.452-22.155-4.275-34.23-5.408c-7.034-10.017-14.323-19.124-21.64-27.008a160.789 160.789 0 0 1 5.888-5.4c18.9-16.447 36.564-22.941 44.612-18.3ZM128 90.808c12.625 0 22.86 10.235 22.86 22.86s-10.235 22.86-22.86 22.86s-22.86-10.235-22.86-22.86s10.235-22.86 22.86-22.86Z"></path></svg>
+</file>
+
+<file path="Ramacon (Separação)/src/index.css">
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow: hidden;
+}
+</file>
+
+<file path="Ramacon (Separação)/src/main.tsx">
+import { ChakraProvider, defaultSystem } from "@chakra-ui/react"
+import { ThemeProvider } from "next-themes"
+import React from "react"
+import ReactDOM from "react-dom/client"
+import App from "./App"
+
+ReactDOM.createRoot(document.getElementById("root")!).render(
+  <React.StrictMode>
+    <ChakraProvider value={defaultSystem}>
+      <ThemeProvider attribute="class" disableTransitionOnChange>
+        <App />
+      </ThemeProvider>
+    </ChakraProvider>
+  </React.StrictMode>,
+)
+</file>
+
+<file path="Ramacon (Separação)/src/vite-env.d.ts">
+/// <reference types="vite/client" />
+</file>
+
+<file path="Ramacon (Separação)/tsconfig.app.json">
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true
+  },
+  "include": ["src"]
+}
+</file>
+
+<file path="Ramacon (Separação)/tsconfig.json">
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}
+</file>
+
+<file path="Ramacon (Separação)/tsconfig.node.json">
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true
+  },
+  "include": ["vite.config.ts"]
+}
+</file>
+
+<file path="Ramacon (Separação)/vite.config.ts">
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react()],
+})
+</file>
+
+</files>
